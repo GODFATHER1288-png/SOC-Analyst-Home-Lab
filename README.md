@@ -69,3 +69,80 @@ Supporting evidence includes screenshots of the Windows endpoint, Windows Securi
 ## Disclaimer
 
 This project was conducted in a controlled educational environment for cybersecurity training and professional development.
+
+---
+
+## Project Overview
+
+This hands-on SOC Analyst Home Lab demonstrates practical cybersecurity skills using Wazuh SIEM, Ubuntu Server 24.04 LTS, Windows 11, and Oracle VirtualBox.
+
+The project includes two phases focused on security monitoring, alert investigation, file integrity monitoring, and custom detection rule development.
+
+### Phase 1 — Windows Security Event Monitoring
+
+**Objective:** Detect and investigate failed Windows login attempts using Wazuh SIEM.
+
+**Key Activities:**
+- Built a virtual SOC environment using Ubuntu Server and Windows 11.
+- Installed and configured Wazuh SIEM and the Windows Wazuh Agent.
+- Monitored Windows Security Event Logs.
+- Detected failed login attempts (Event ID 4625).
+- Investigated Wazuh alerts and documented the findings.
+
+**Detection Results:**
+- Windows Event ID: `4625`
+- Wazuh Rule ID: `60122`
+- Alert Level: `5`
+
+**Documentation:** SOC Incident Report 001
+
+### Phase 2 — File Integrity Monitoring & Custom Detection Rules
+
+**Objective:** Monitor file changes in real time and create a custom security detection rule.
+
+**Key Activities:**
+- Configured real-time File Integrity Monitoring (FIM).
+- Monitored the `C:\SOC-FIM-Lab` directory.
+- Simulated file creation, modification, and deletion.
+- Analyzed FIM alerts in the Wazuh Dashboard.
+- Developed and tested a custom detection rule for `Critical-Config.txt`.
+- Increased the alert level for the designated file modification to Level 12.
+
+**Detection Results:**
+
+| Activity | Wazuh Rule ID | Alert Level | Result |
+|---|---|---|---|
+| File Creation | 554 | 5 | Successful |
+| File Modification | 550 | 7 | Successful |
+| File Deletion | 553 | 7 | Successful |
+| Custom Detection Rule | 100105 | 12 | Successful |
+
+**Documentation:** SOC Incident Report 002
+
+### Technical Skills Demonstrated
+
+- Security Information and Event Management (SIEM)
+- Wazuh SIEM Configuration
+- Windows Event Log Analysis
+- Security Monitoring and Alert Investigation
+- File Integrity Monitoring (FIM)
+- Custom Detection Rule Development
+- Linux Administration and Troubleshooting
+- Incident Documentation
+- Virtualization with Oracle VirtualBox
+
+### Project Documentation
+
+Both incident reports and their supporting evidence are available in the repository:
+
+- `Reports/` — SOC Incident Reports 001 and 002
+- `Evidence/Incident-001/` — Windows failed login detection evidence
+- `Evidence/Incident-002/` — File Integrity Monitoring and custom rule evidence
+
+### Conclusion
+
+This project demonstrates hands-on experience building and improving a virtual Security Operations Center (SOC) environment.
+
+Both phases were completed in an authorized lab using simulated security events. The exercises demonstrate practical experience in security monitoring, detection engineering, alert analysis, and incident documentation.
+
+**Project Status: Both Phases Successfully Completed.**
